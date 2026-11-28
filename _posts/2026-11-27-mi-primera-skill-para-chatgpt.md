@@ -1,10 +1,11 @@
 ---
 title: "Hice mi primera skill para ChatGPT porque PageSpeed me daba tarea, pero no me decía por dónde partir"
 date: 2026-11-27 00:00:00 -0300
+last_modified_at: 2026-11-28 00:00:00 -0300
 permalink: /mi-primera-skill-para-chatgpt/
-excerpt: "Cómo nació PageSpeed Audit y cómo usarla en Codex para convertir un informe de Google PageSpeed Insights en hasta tres mejoras que puedas probar."
+excerpt: "Cómo nació PageSpeed Audit, cómo usarla en ChatGPT, Codex y Claude, y cuándo pedir una auditoría completa con Lighthouse."
 categories: [Proyectos, Tecnología]
-tags: [ChatGPT, Codex, PageSpeed Insights, WordPress, Rendimiento web]
+tags: [ChatGPT, Codex, Claude, PageSpeed Insights, WordPress, Rendimiento web]
 toc: true
 toc_label: "En este artículo"
 ---
@@ -17,7 +18,7 @@ De ahí salió **PageSpeed Audit**, mi primera skill hecha para ChatGPT, pensada
 
 ## Qué hace con el informe
 
-Una skill es un conjunto de instrucciones reutilizables. En este caso, le enseña a Codex cómo leer un informe de PageSpeed y qué información necesito para decidir si vale la pena tocar algo. Le puedes dar una URL pública, un informe compartido, capturas o el JSON exportado. Empezó con WordPress, pero también sirve para revisar una tienda en Shopify, un sitio estático o una aplicación web pública.
+Una skill es un conjunto de instrucciones reutilizables. En este caso, le enseña al asistente cómo leer un informe de PageSpeed y qué información necesito para decidir si vale la pena tocar algo. Le puedes dar una URL pública, un informe compartido, capturas o el JSON exportado. Empezó con WordPress, pero también sirve para revisar una tienda en Shopify, un sitio estático o una aplicación web pública.
 
 Una de las primeras cosas que revisa es de dónde vienen los datos. PageSpeed puede mostrar, por un lado, lo que experimentaron visitas reales registradas por Chrome, cuando hay datos suficientes. Por otro, muestra una prueba de Lighthouse ejecutada en condiciones de laboratorio. Si la página tiene poco tráfico, puede que solo aparezcan datos del dominio completo o que falten datos de campo. Eso importa cuando la portada va bien, pero la página de producto se toma su tiempo.
 
@@ -25,15 +26,34 @@ El informe final propone **hasta tres mejoras**, con la evidencia detrás de cad
 
 ## Cuatro agentes para que alguien haga la pregunta incómoda
 
-Cuando Codex admite subagentes de proyecto, la skill reparte el trabajo. Uno interpreta los datos de visitas reales, otro revisa Lighthouse, un tercero propone cambios según la plataforma y el cuarto revisa que el informe tenga cómo sostener lo que dice.
+En Codex y Claude Code, cuando el entorno admite subagentes de proyecto, la skill reparte el trabajo. Uno interpreta los datos de visitas reales, otro revisa Lighthouse, un tercero propone cambios según la plataforma y el cuarto revisa que el informe tenga cómo sostener lo que dice.
 
-Ese último tiene mi parte favorita del trabajo. Si el informe asegura que un cambio va a ahorrar dos segundos, le toca preguntar «ya, ¿y de dónde sacaste los dos segundos?». Si tu entorno no admite subagentes, Codex puede hacer las mismas revisiones una por una.
+Ese último tiene mi parte favorita del trabajo. Si el informe asegura que un cambio va a ahorrar dos segundos, le toca preguntar «ya, ¿y de dónde sacaste los dos segundos?». En los chats web, el asistente puede hacer las mismas revisiones una por una.
+
+## Qué cambió desde que la publiqué
+
+La primera versión estaba pensada para Codex. Ahora también puedes cargarla en **ChatGPT** y **Claude.ai** si tu cuenta permite instalar habilidades, o abrir el proyecto en **Claude Code**. Es el mismo flujo que armé para revisar PageSpeed y lo puedes volver a usar cada vez que tengas una página que medir.
+
+Sigo partiendo con el informe de hasta tres mejoras. Si estoy revisando un rediseño o quiero comprobar qué pasó después de un despliegue, también puedo pedir una **auditoría completa** en Codex o Claude. Ese modo revisa las cuatro categorías de Lighthouse —rendimiento, accesibilidad, buenas prácticas y SEO— y deja anotado qué queda por comprobar a mano. En Claude.ai se carga con el ZIP del modo completo.
+
+También agregué un script de Python que consulta la API de PageSpeed Insights, resume los JSON y compara dos mediciones. Y en el modo completo hay cuatro revisiones más. Ayudan a elegir qué páginas medir, ubicar dónde tocar cada cosa, revisar el costo de los scripts de terceros y comprobar si un despliegue empeoró algo. Esa última revisión viene bien cuando el menú volvió a abrir y uno ya estaba listo para cantar victoria.
 
 ## Cómo probarla
 
-Dejé el repositorio público con las instrucciones de instalación. Puedes clonarlo y abrirlo en Codex, o copiar la skill a un proyecto que ya tengas. Una vez instalada, puedes pedirle algo así. [PageSpeed Audit en GitHub](https://github.com/lulubumps/pagespeed-audit-skill)
+La descarga oficial es gratuita y el proyecto tiene licencia **MIT**. En GitHub dejé la instalación para cada entorno. [PageSpeed Audit en GitHub](https://github.com/lulubumps/pagespeed-audit-skill#instalación)
 
-> Usa `$pagespeed-audit` para revisar mi sitio en móvil y escritorio. Dame hasta tres cambios prioritarios, dime dónde los harías y cómo comprobarías si funcionaron.
+| Dónde | Cómo empezar |
+| --- | --- |
+| ChatGPT | Carga el ZIP desde **Plugins → Habilidades** si tu cuenta tiene habilitada la carga. |
+| Claude.ai | Carga el ZIP desde **Customize → Skills** con la ejecución de código habilitada. |
+| Codex | Abre el repositorio como proyecto e invoca `$pagespeed-audit`. |
+| Claude Code | Abre el repositorio como proyecto e invoca `/pagespeed-audit`. |
+
+Una vez instalada, puedes pedirle algo así.
+
+> Usa la skill `pagespeed-audit` para revisar mi sitio en móvil y escritorio. Dame hasta tres cambios prioritarios, dime dónde los harías y cómo comprobarías si funcionaron.
+
+Si el chat no puede medir la URL, puedes correr la prueba en [Google PageSpeed Insights](https://pagespeed.web.dev/) y compartir el enlace al informe, las capturas o el JSON.
 
 Para revisar un sitio entero, yo partiría por una URL de cada tipo de página que me importa. Una portada, un artículo y una ficha de producto pueden compartir dominio y cargar cosas completamente distintas. Y si ya tienes el informe abierto en otra pestaña, puedes pasarle ese mismo para empezar.
 
